@@ -1,0 +1,206 @@
+/* ========== BASE ========== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+:root {
+  --background-color: hsl(210, 46%, 95%);
+  --card-background: white;
+  --primary-color: hsl(217, 19%, 35%);
+  --secondary-color: hsl(214, 17%, 51%);
+  --share-button-color: hsl(212, 23%, 69%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8125rem;
+  background-color: var(--background-color);
+}
+
+/* ========== TYPOGRAPHY ========== */
+
+.manrope-family {
+  font-family: "Manrope", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.card__title {
+  margin-block-end: 0.8rem;
+  font-size: 1rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  letter-spacing: 0.2px;
+  line-height: 1.5;
+}
+
+.card__description {
+  margin-block-end: 2rem;
+  letter-spacing: 0.2px;
+  line-height: 1.5;
+}
+
+/* ========== LAYOUT ========== */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  width: 88%;
+  min-width: 20.5rem;
+  height: auto;
+  background-color: var(--card-background);
+  color: var(--primary-color); 
+  border-radius: 0.625rem;
+  box-shadow: 0 15px 35px rgba(144, 173, 199, 0.25);
+}
+
+.card__image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.625rem 0.625rem 0 0;
+}
+
+.card__image img {
+  width: 100%;
+  height: 12.5rem;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: brightness(105%);
+}
+
+.card__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block-start: 1rem;
+  padding: 1.2rem 1.9rem;
+}
+
+/* ========== COMPONENT: FOOTER ========== */
+
+.card__footer {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: space-between;
+  max-height: 3rem;
+}
+
+.card__author {
+  display: flex;
+  gap: 1rem;
+}
+
+.card__author-photo {
+  width: 2.5rem;
+  border-radius: 50%;
+}
+
+.card__author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__author-name {
+  margin-block-end: 0.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.card__publish-date {
+  color: var(--share-button-color);
+}
+
+/* ========== COMPONENT: SHARE BUTTON + POPUP ========== */
+
+.share__button {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  fill: var(--secondary-color);
+}
+
+.share__popup {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem 1.9rem;
+  background-color: var(--primary-color);
+  border-radius: 0 0 0.625rem 0.625rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.share__popup--active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.popup__text {
+  color: var(--share-button-color);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+.share__button.share__button--popup {
+  background-color: var(--secondary-color);
+  fill: var(--background-color);
+}
+
+.popup__icons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ========== STATE STYLES ========== */
+
+.share__button:active {
+  outline: var(--primary-color) 3px solid;
+}
+
+.share__button:hover,
+.share__button--active {
+  background-color: var(--secondary-color);
+  fill: var(--background-color);
+}
+
+.share__button.share__button--popup:hover {
+  background-color: var(--background-color);
+  fill: var(--secondary-color);
+}
+
+.share__button.share__button--popup:active {
+  outline: var(--background-color) 3px solid;
+}
+
+/* ========== MEDIA QUERIES ========== */
+
+@media (prefers-reduced-motion: reduce) {
+  .share__popup {
+    transition: none;
+  }
+}
